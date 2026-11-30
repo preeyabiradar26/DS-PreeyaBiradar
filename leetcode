@@ -1,0 +1,98 @@
+
+
+class Solution {
+public:
+    struct Node {
+        int val;
+        Node* prev;
+        Node* next;
+
+        Node(int x) {
+            val = x;
+            prev = nullptr;
+            next = nullptr;
+        }
+    };
+
+    int minimumPairRemoval(vector<int>& nums) {
+
+        Node* head = nullptr;
+        Node* tail = nullptr;
+
+        // Create Doubly Linked List
+        for (int x : nums) {
+            Node* newNode = new Node(x);
+
+            if (head == nullptr) {
+                head = tail = newNode;
+            } 
+            else {
+                tail->next = newNode;
+                newNode->prev = tail;
+                tail = newNode;
+            }
+        }
+
+        int count = 0;
+
+        while (true) {
+
+            Node* curr = head;
+            Node* minNode = nullptr;
+
+            int minSum = INT_MAX;
+            bool sorted = true;
+
+            // Find minimum adjacent pair
+            while (curr != nullptr && curr->next != nullptr) {
+
+                if (curr->val > curr->next->val) {
+                    sorted = false;
+                }
+
+                int sum = curr->val + curr->next->val;
+
+                if (sum < minSum) {
+                    minSum = sum;
+                    minNode = curr;
+                }
+
+                curr = curr->next;
+            }
+
+            // Already sorted
+            if (sorted) {
+                break;
+            }
+
+            // Merge minNode and its next node
+            Node* temp = minNode->next;
+
+            minNode->val += temp->val;
+
+            minNode->next = temp->next;
+
+            if (temp->next != nullptr) {
+                temp->next->prev = minNode;
+            } 
+            else {
+                tail = minNode;
+            }
+
+            delete temp;
+
+            count++;
+        }
+
+        // Delete remaining DLL nodes
+        Node* curr = head;
+
+        while (curr != nullptr) {
+            Node* temp = curr;
+            curr = curr->next;
+            delete temp;
+        }
+
+        return count;
+    }
+};
