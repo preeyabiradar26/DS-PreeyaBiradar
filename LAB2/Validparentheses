@@ -1,0 +1,45 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[10000], stack[10000];
+    int top, i;
+
+    while (1) {
+        top = -1;
+
+        printf("\nEnter string (exit to stop): ");
+        scanf("%9999s", s);
+
+        if (strcmp(s, "exit") == 0)
+            break;
+
+        for (i = 0; s[i] != '\0'; i++) {
+
+            if (s[i] == '(' || s[i] == '{' || s[i] == '[') {
+                stack[++top] = s[i];
+            }
+            else {
+                if (top == -1)
+                    break;
+
+                if ((s[i] == ')' && stack[top] == '(') ||
+                    (s[i] == '}' && stack[top] == '{') ||
+                    (s[i] == ']' && stack[top] == '[')) {
+                    top--;
+                }
+                else {
+                    break;
+                }
+            }
+        }
+
+        if (s[i] == '\0' && top == -1)
+            printf("Valid Parentheses\n");
+        else
+            printf("Invalid Parentheses\n");
+    }
+
+    return 0;
+}
